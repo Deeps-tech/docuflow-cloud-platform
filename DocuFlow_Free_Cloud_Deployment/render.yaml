@@ -2,7 +2,7 @@ services:
   - type: web
     name: docuflow-api
     runtime: docker
-    rootDir: backend
+    rootDir: DocuFlow_Free_Cloud_Deployment/backend
     dockerfilePath: ./Dockerfile
     plan: free
     healthCheckPath: /health
@@ -26,10 +26,9 @@ services:
   - type: web
     name: docuflow-web
     runtime: static
-    rootDir: frontend
+    rootDir: DocuFlow_Free_Cloud_Deployment/frontend
     buildCommand: npm install && npm run build
     staticPublishPath: ./dist
-    plan: free
     envVars:
       - key: VITE_API_URL
         sync: false
